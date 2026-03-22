@@ -1,0 +1,157 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--color-card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  animation: slideIn 0.3s ease;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.completed .title {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.deleting {
+  opacity: 0;
+  transform: translateX(20px);
+  pointer-events: none;
+}
+
+/* Custom checkbox */
+.checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d0d0d0;
+  border-radius: 6px;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox input:checked + .checkmark {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.checkbox input:checked + .checkmark::after {
+  content: '\2713';
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.checkbox:hover .checkmark {
+  transform: scale(1.1);
+}
+
+/* Content */
+.content {
+  flex: 1;
+  min-width: 0;
+  cursor: default;
+}
+
+.title {
+  display: block;
+  font-size: 15px;
+  color: var(--color-text);
+  word-break: break-word;
+  transition: opacity var(--transition), text-decoration var(--transition);
+}
+
+.date {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* Edit input */
+.editInput {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.editBtn,
+.deleteBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+}
+
+.editBtn {
+  background: #f0f0f0;
+  color: var(--color-text-muted);
+}
+
+.editBtn:hover {
+  background: #e0e0e0;
+  color: var(--color-text);
+}
+
+.deleteBtn {
+  background: #fff0f0;
+  color: var(--color-danger);
+  font-size: 20px;
+}
+
+.deleteBtn:hover {
+  background: #ffe0e0;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
